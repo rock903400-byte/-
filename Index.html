@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    /* ============================================================
+       CSS Variables & Theme
+    ============================================================ */
+    :root {
+      --primary: #4285f4;
+      --primary-hover: #357ae8;
+      --primary-glow: rgba(66, 133, 244, 0.18);
+      --asset-color: #2e7d32;
+      --asset-bg: rgba(46, 125, 50, 0.08);
+      --liability-color: #c62828;
+      --liability-bg: rgba(198, 40, 40, 0.08);
+      --equity-color: #6a1b9a;
+      --equity-bg: rgba(106, 27, 154, 0.08);
+      --bg-color: #f0f2f5;
+      --surface: #ffffff;
+      --text-primary: #1a1a2e;
+      --text-secondary: #6b7280;
+      --border-color: #e5e7eb;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow: 0 4px 12px rgba(0,0,0,0.08);
+      --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+      --card-bg: #ffffff;
+      --th-border: #d1d5db;
+      --td-border: #f3f4f6;
+      --total-row-bg: #f9fafb;
+      --input-bg: transparent;
+      --input-focus-bg: #fff;
+      --col-bg: #ffffff;
+      --status-bar-bg: #e5e7eb;
+      --skeleton-base: #e5e7eb;
+      --skeleton-shine: #f3f4f6;
+      --warning-color: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.12);
+      --success-color: #22c55e;
+      --touch-target: 44px;
+    }
+    body.dark {
+      --primary: #60a5fa;
+      --primary-hover: #4285f4;
+      --primary-glow: rgba(96, 165, 250, 0.18);
+      --asset-color: #4ade80;
+      --asset-bg: rgba(74, 222, 128, 0.1);
+      --liability-color: #f87171;
+      --liability-bg: rgba(248, 113, 113, 0.1);
+      --equity-color: #c084fc;
+      --equity-bg: rgba(192, 132, 252, 0.1);
+      --bg-color: #0f1117;
+      --surface: #1a1d27;
+      --text-primary: #e2e8f0;
+      --text-secondary: #94a3b8;
+      --border-color: #2d3148;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow: 0 4px 12px rgba(0,0,0,0.4);
+      --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+      --card-bg: #1a1d27;
+      --th-border: #374151;
+      --td-border: #1f2335;
+      --total-row-bg: #1f2335;
+      --input-bg: transparent;
+      --input-focus-bg: #252a3d;
+      --col-bg: #1a1d27;
+      --status-bar-bg: #2d3148;
+      --skeleton-base: #2d3148;
+      --skeleton-shine: #374151;
+      --warning-color: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.12);
+      --success-color: #4ade80;
+    }
+
+    /* ============================================================
+       Base
+    ============================================================ */
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      padding: 24px 20px;
+      margin: 0;
+      transition: background-color 0.3s, color 0.3s;
+      min-height: 100vh;
+    }
+    .container { max-width: 1040px; margin: auto; }
+
+    /* ============================================================
+       Header
+    ============================================================ */
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dashboard-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    /* ============================================================
+       Buttons
+    ============================================================ */
+    .btn {
+      padding: 9px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.15s ease;
+      position: relative;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.96); }
+
+    .save-btn {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+      color: white;
+      box-shadow: 0 2px 8px var(--primary-glow);
+    }
+    .save-btn:hover { box-shadow: 0 4px 14px var(--primary-glow); transform: translateY(-1px); }
+    .save-btn:active { transform: translateY(0) scale(0.97); }
+    .save-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .refresh-btn {
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+    .refresh-btn:hover { background: var(--total-row-bg); border-color: var(--primary); color: var(--primary); }
+
+    .theme-toggle-btn {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    .theme-toggle-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-glow); }
+
+    .add-btn {
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 9px 12px;
+      border: 1.5px dashed var(--border-color);
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .add-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-glow); }
+    .add-btn:active { transform: scale(0.98); }
+
+    .delete-btn {
+      color: var(--text-secondary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      transition: all 0.2s;
+      line-height: 1;
+      font-weight: 700;
+    }
+    .delete-btn:hover { color: #ef4444; background: rgba(239, 68, 68, 0.1); }
+    .delete-btn.confirm-delete {
+      color: #fff;
+      background: #ef4444;
+      font-size: 11px;
+      padding: 4px 5px;
+      animation: pulse-red 0.4s ease;
+    }
+
+    /* ============================================================
+       Status Bar
+    ============================================================ */
+    #balance-alert {
+      margin-bottom: 20px;
+      border-radius: 12px;
+      overflow: hidden;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+    }
+    .status-bar-inner {
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .status-bar-track { height: 4px; background: var(--status-bar-bg); }
+    .status-bar-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.6s cubic-bezier(0.4,0,0.2,1), background-color 0.3s ease;
+    }
+
+    /* ============================================================
+       Metric Cards
+    ============================================================ */
+    .metrics-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .metric-card {
+      flex: 1;
+      min-width: 180px;
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: box-shadow 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .metric-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+    .metric-card .card-icon { font-size: 20px; line-height: 1; }
+    .metric-card .card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .metric-card .card-value {
+      font-size: 24px;
+      font-weight: 800;
+      font-family: 'Roboto Mono', 'Courier New', monospace;
+      min-height: 1.4em;
+      letter-spacing: -0.02em;
+    }
+    .metric-card .card-sub { font-size: 11px; color: var(--text-secondary); font-weight: 500; }
+
+    .metric-card.assets::before { background: var(--asset-color); }
+    .metric-card.assets .card-value { color: var(--asset-color); }
+    .metric-card.assets { background: linear-gradient(145deg, var(--card-bg) 60%, var(--asset-bg)); }
+
+    .metric-card.liabilities::before { background: var(--liability-color); }
+    .metric-card.liabilities .card-value { color: var(--liability-color); }
+    .metric-card.liabilities { background: linear-gradient(145deg, var(--card-bg) 60%, var(--liability-bg)); }
+
+    .metric-card.net-worth { flex: 1.5; min-width: 220px; }
+    .metric-card.net-worth::before { background: var(--primary); }
+    .metric-card.net-worth .card-label { color: var(--primary); }
+    .metric-card.net-worth .card-value { font-size: 30px; color: var(--primary); }
+    .metric-card.net-worth { background: linear-gradient(145deg, var(--card-bg) 60%, var(--primary-glow)); }
+
+    /* ============================================================
+       Tables & Columns
+    ============================================================ */
+    .row { display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; }
+    .col {
+      flex: 1;
+      min-width: 300px;
+      background: var(--col-bg);
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+    }
+    .col-title { font-size: 15px; font-weight: 700; margin: 0 0 16px 0; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      text-align: left;
+      border-bottom: 2px solid var(--th-border);
+      padding: 10px 8px;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    td { padding: 5px 8px; border-bottom: 1px solid var(--td-border); color: var(--text-primary); }
+    .total-row td {
+      padding: 11px 8px;
+      border-top: 2px solid var(--th-border);
+      border-bottom: none;
+      background: var(--total-row-bg);
+      font-weight: 700;
+    }
+
+    .data-row[data-type="資產"] td:first-child { border-left: 3px solid var(--asset-color); padding-left: 8px; }
+    .data-row[data-type="負債"] td:first-child { border-left: 3px solid var(--liability-color); padding-left: 8px; }
+    .data-row[data-type="權益"] td:first-child { border-left: 3px solid var(--equity-color); padding-left: 8px; }
+
+    .data-row.row-enter { animation: row-in 0.22s ease; }
+    .data-row.row-exit { animation: row-out 0.2s ease forwards; overflow: hidden; }
+    .data-row.row-highlight { animation: row-flash 0.7s ease; }
+
+    /* ============================================================
+       Inputs
+    ============================================================ */
+    input {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1.5px solid transparent;
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      border-radius: 6px;
+    }
+    input:focus {
+      border-color: var(--primary);
+      background: var(--input-focus-bg);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+    input.input-error {
+      border-color: #ef4444 !important;
+      background: rgba(239,68,68,0.06) !important;
+      box-shadow: 0 0 0 3px rgba(239,68,68,0.15) !important;
+    }
+    .amount-input {
+      text-align: right;
+      font-family: 'Roboto Mono', 'Courier New', monospace;
+      font-size: 14px;
+    }
+    .amount-display {
+      text-align: right;
+      padding-right: 10px;
+      font-family: 'Roboto Mono', 'Courier New', monospace;
+    }
+
+    /* ============================================================
+       Auto-calc Button
+    ============================================================ */
+    .auto-calc-btn {
+      background: linear-gradient(135deg, #e8f4fd 0%, #dbeafe 100%);
+      color: #1d4ed8;
+      border-color: #93c5fd;
+      margin-top: 10px;
+    }
+    .auto-calc-btn:hover { background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-color: #60a5fa; }
+    body.dark .auto-calc-btn { background: linear-gradient(135deg, #1e3a5f 0%, #1e3a8a 100%); color: #93c5fd; border-color: #1d4ed8; }
+    body.dark .auto-calc-btn:hover { background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%); }
+
+    /* ============================================================
+       Toast
+    ============================================================ */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 18px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      animation: toast-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: auto;
+      min-width: 220px;
+      max-width: 360px;
+    }
+    .toast.toast-exit { animation: toast-out 0.25s ease forwards; }
+    .toast-icon { font-size: 18px; flex-shrink: 0; }
+    .toast.success { border-left: 4px solid #22c55e; }
+    .toast.error { border-left: 4px solid #ef4444; }
+    .toast.info { border-left: 4px solid var(--primary); }
+
+    /* ============================================================
+       Skeleton Loading
+    ============================================================ */
+    #loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-color);
+      z-index: 1000;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 80px 20px;
+      transition: opacity 0.4s ease;
+    }
+    #loading-overlay.fade-out { opacity: 0; pointer-events: none; }
+    .skeleton-wrap { width: 100%; max-width: 1040px; }
+    .skeleton-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .skeleton-block {
+      background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%);
+      background-size: 200% 100%;
+      border-radius: 8px;
+      animation: skeleton-wave 1.4s infinite;
+    }
+    .sk-title { height: 28px; width: 220px; }
+    .sk-btn-group { display: flex; gap: 8px; }
+    .sk-btn { height: 36px; width: 90px; border-radius: 8px; }
+    .sk-btn.wide { width: 140px; }
+    .sk-status { height: 54px; width: 100%; margin-bottom: 20px; border-radius: 12px; }
+    .sk-cards { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .sk-card { flex: 1; min-width: 180px; height: 100px; border-radius: 14px; }
+    .sk-card.wide { flex: 1.5; min-width: 220px; }
+    .sk-tables { display: flex; gap: 20px; flex-wrap: wrap; }
+    .sk-table { flex: 1; min-width: 300px; height: 280px; border-radius: 14px; }
+
+    /* ============================================================
+       Accessibility
+    ============================================================ */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      padding: 10px 20px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 0 0 8px 8px;
+      z-index: 10000;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      transition: top 0.15s;
+    }
+    .skip-link:focus { top: 0; outline: none; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+    /* ============================================================
+       Sync Indicator
+    ============================================================ */
+    #sync-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      transition: all 0.3s;
+    }
+    #sync-indicator.synced { color: var(--success-color); border-color: var(--success-color); }
+    #sync-indicator.pending { color: var(--warning-color); border-color: var(--warning-color); }
+    #sync-indicator.saving { color: var(--primary); border-color: var(--primary); }
+    #sync-indicator.error { color: var(--liability-color); border-color: var(--liability-color); }
+
+    /* ============================================================
+       Input Warning
+    ============================================================ */
+    .input-warning {
+      border-color: var(--warning-color) !important;
+      background: var(--warning-bg) !important;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15) !important;
+    }
+    .input-warning-tip {
+      color: var(--warning-color);
+      font-size: 11px;
+      font-weight: 600;
+      margin-left: 6px;
+      display: none;
+    }
+    .input-warning-tip.show { display: inline; }
+
+    /* ============================================================
+       Data Card (Mobile)
+    ============================================================ */
+    .data-card {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 8px;
+      transition: box-shadow 0.15s, border-color 0.15s;
+      cursor: pointer;
+    }
+    .data-card.editing { border-color: var(--primary); box-shadow: var(--shadow-sm); }
+    .data-card .card-row { display: flex; align-items: center; gap: 10px; }
+    .data-card .card-name { flex: 1; min-width: 0; font-weight: 600; font-size: 14px; }
+    .data-card .card-amount { font-family: 'Roboto Mono', monospace; font-size: 14px; text-align: right; white-space: nowrap; color: var(--text-primary); }
+    .data-card .card-actions { flex-shrink: 0; display: flex; gap: 4px; align-items: center; }
+    .data-card .card-type-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .data-card.card-assets { border-left: 4px solid var(--asset-color); }
+    .data-card.card-liabilities { border-left: 4px solid var(--liability-color); }
+    .data-card.card-equity { border-left: 4px solid var(--equity-color); }
+    .data-card.card-assets .card-type-badge { background: var(--asset-bg); color: var(--asset-color); }
+    .data-card.card-liabilities .card-type-badge { background: var(--liability-bg); color: var(--liability-color); }
+    .data-card.card-equity .card-type-badge { background: var(--equity-bg); color: var(--equity-color); }
+
+    /* ============================================================
+       Touch targets
+    ============================================================ */
+    @media (pointer: coarse) {
+      input, button, .add-btn, .delete-btn { min-height: var(--touch-target); min-width: var(--touch-target); }
+      input { font-size: 16px; }
+    }
+
+    /* ============================================================
+       Responsive
+    ============================================================ */
+    @media (min-width: 1024px) {
+      .metrics-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .metric-card.net-worth { grid-column: 1 / -1; justify-self: center; max-width: 480px; width: 100%; }
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .metrics-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .metric-card.net-worth { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      body { padding: 12px; }
+      .dashboard-title { font-size: 18px; }
+      .header-actions { gap: 6px; }
+      .header-actions .btn { font-size: 12px; padding: 7px 12px; }
+      #sync-indicator { font-size: 11px; padding: 3px 8px; }
+      .row { flex-direction: column; gap: 12px; }
+      .col { min-width: 0; padding: 16px; }
+      .data-card { display: block; }
+      table { display: none; }
+      .metrics-row { flex-direction: column; gap: 10px; }
+      .metric-card { min-width: 0; padding: 16px; }
+      .metric-card .card-value { font-size: 20px; }
+      .metric-card.net-worth .card-value { font-size: 24px; }
+      .status-bar-inner { padding: 10px 14px; font-size: 13px; flex-wrap: wrap; }
+      #balance-alert { margin-bottom: 14px; }
+      .add-btn { padding: 12px; font-size: 14px; }
+      .col-title { font-size: 14px; margin-bottom: 12px; }
+    }
+    @media (max-width: 380px) {
+      .data-card .card-row { flex-wrap: wrap; }
+      .data-card .card-name { flex: none; width: 100%; }
+      .header-actions .btn:not(#sync-indicator) { padding: 6px 8px; font-size: 11px; }
+    }
+
+    /* ============================================================
+       Keyframes
+    ============================================================ */
+    @keyframes skeleton-wave {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    @keyframes row-in {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes row-out {
+      from { opacity: 1; transform: translateX(0); max-height: 60px; }
+      to { opacity: 0; transform: translateX(20px); max-height: 0; padding-top: 0; padding-bottom: 0; }
+    }
+    @keyframes row-flash {
+      0% { background: transparent; }
+      30% { background: rgba(66, 133, 244, 0.15); }
+      100% { background: transparent; }
+    }
+    @keyframes toast-in {
+      from { opacity: 0; transform: translateX(30px) scale(0.95); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes toast-out {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0; transform: translateX(30px); }
+    }
+    @keyframes pulse-red {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    @keyframes balance-glow {
+      0% { box-shadow: var(--shadow-sm); }
+      50% { box-shadow: 0 0 0 4px rgba(34,197,94,0.25); }
+      100% { box-shadow: var(--shadow-sm); }
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">跳到主內容</a>
+
+<!-- Skeleton Loading Overlay -->
+<div id="loading-overlay">
+  <div class="skeleton-wrap">
+    <div class="skeleton-header">
+      <div class="skeleton-block sk-title"></div>
+      <div class="sk-btn-group">
+        <div class="skeleton-block sk-btn"></div>
+        <div class="skeleton-block sk-btn"></div>
+        <div class="skeleton-block sk-btn wide"></div>
+      </div>
+    </div>
+    <div class="skeleton-block sk-status"></div>
+    <div class="sk-cards">
+      <div class="skeleton-block sk-card"></div>
+      <div class="skeleton-block sk-card"></div>
+      <div class="skeleton-block sk-card wide"></div>
+    </div>
+    <div class="sk-tables">
+      <div class="skeleton-block sk-table"></div>
+      <div class="skeleton-block sk-table"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+<main id="main">
+<div class="container">
+  <div class="dashboard-header">
+    <h1 class="dashboard-title">📊 視覺化財務儀表板</h1>
+    <div class="header-actions">
+      <span id="sync-indicator" role="status" aria-live="polite">● 已同步</span>
+      <button class="btn theme-toggle-btn" id="themeToggleBtn" onclick="toggleDarkMode()" aria-label="切換深淺色模式">🌙 深色</button>
+      <button class="btn refresh-btn" onclick="loadData()" aria-label="重新整理資料">↺ 重新整理</button>
+      <button class="btn save-btn" id="saveBtn" onclick="collectAndSave()" aria-label="儲存至試算表">💾 儲存至試算表</button>
+    </div>
+  </div>
+
+  <div id="balance-alert" role="status" aria-live="polite">
+    <div class="status-bar-inner" id="status-bar-text">讀取資料中...</div>
+    <div class="status-bar-track"><div class="status-bar-fill" id="status-bar-fill"></div></div>
+  </div>
+
+  <div class="metrics-row">
+    <div class="metric-card assets">
+      <div class="card-icon">🏦</div>
+      <div class="card-label">總資產 Total Assets</div>
+      <div class="card-value" id="card-assets">$ 0</div>
+      <div class="card-sub">所有資源的總和</div>
+    </div>
+    <div class="metric-card liabilities">
+      <div class="card-icon">💳</div>
+      <div class="card-label">總負債 Total Liabilities</div>
+      <div class="card-value" id="card-liabilities">$ 0</div>
+      <div class="card-sub">所有應付款項總計</div>
+    </div>
+    <div class="metric-card net-worth">
+      <div class="card-icon">💎</div>
+      <div class="card-label">淨值 Net Worth</div>
+      <div class="card-value" id="card-networth">$ 0</div>
+      <div class="card-sub">資產 − 負債</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col">
+      <h3 class="col-title" style="color: var(--asset-color);">資產 (Assets)</h3>
+      <table id="asset-table" aria-label="資產明細">
+        <caption class="sr-only">資產科目列表</caption>
+        <thead><tr><th scope="col">科目</th><th scope="col" style="text-align:right">金額</th><th scope="col" style="width:36px"></th></tr></thead>
+        <tbody></tbody>
+        <tfoot><tr class="total-row"><td>資產總計</td><td id="sumA" class="amount-display">$ 0</td><td></td></tr></tfoot>
+      </table>
+      <button class="add-btn" onclick="addNewRow('資產', 'asset-table')">＋ 新增資產科目</button>
+    </div>
+
+    <div class="col">
+      <h3 class="col-title" style="color: var(--liability-color);">負債與權益 (L + E)</h3>
+      <table id="le-table" aria-label="負債與權益明細">
+        <caption class="sr-only">負債及權益科目列表</caption>
+        <thead><tr><th scope="col">科目</th><th scope="col" style="text-align:right">金額</th><th scope="col" style="width:36px"></th></tr></thead>
+        <tbody id="liability-body"></tbody>
+        <tbody id="equity-body"></tbody>
+        <tfoot><tr class="total-row"><td>負債及權益總計</td><td id="sumLE" class="amount-display">$ 0</td><td></td></tr></tfoot>
+      </table>
+      <div style="display:flex;gap:8px;">
+        <button class="add-btn" onclick="addNewRow('負債', 'liability-body')">＋ 新增負債</button>
+        <button class="add-btn" onclick="addNewRow('權益', 'equity-body')">＋ 新增權益</button>
+      </div>
+      <button class="add-btn auto-calc-btn" onclick="autoCalculateNetWorth()">🤖 自動計算並補平淨值</button>
+    </div>
+  </div>
+</div>
+</main>
+
+<script>
+/* ================================================================
+   MODULE: Utilities
+=============================================================== */
+const Utils = (() => {
+  function escapeHTML(str) {
+    if (!str) return "";
+    return str.toString().replace(/[&<>'"]/g,
+      t => ({ '&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;' }[t])
+    );
+  }
+  function formatMoney(num) {
+    if (isNaN(num) || num === "") return "$ 0";
+    return "$ " + Number(num).toLocaleString('en-US');
+  }
+  function parseMoney(str) {
+    return Number(str.toString().replace(/[\$,\s]/g, '')) || 0;
+  }
+  return { escapeHTML, formatMoney, parseMoney };
+})();
+
+/* ================================================================
+   MODULE: Theme
+=============================================================== */
+const Theme = (() => {
+  function toggle() {
+    const isDark = document.body.classList.toggle('dark');
+    localStorage.setItem('dashboardTheme', isDark ? 'dark' : 'light');
+    document.getElementById('themeToggleBtn').textContent = isDark ? '☀️ 淺色' : '🌙 深色';
+  }
+  function apply() {
+    if (localStorage.getItem('dashboardTheme') === 'dark') {
+      document.body.classList.add('dark');
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = '☀️ 淺色';
+    }
+  }
+  return { toggle, apply };
+})();
+
+/* ================================================================
+   MODULE: Toast Notifications
+=============================================================== */
+const Toast = (() => {
+  function show(message, type = 'info', duration = 3000) {
+    const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `<span class="toast-icon">${icons[type]}</span><span>${Utils.escapeHTML(message)}</span>`;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.classList.add('toast-exit');
+      setTimeout(() => toast.remove(), 280);
+    }, duration);
+  }
+  return { show };
+})();
+
+/* ================================================================
+   MODULE: Animation
+=============================================================== */
+const Anim = (() => {
+  function countUp(elementId, targetValue) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    const startRaw = el.dataset.rawValue ? parseFloat(el.dataset.rawValue) : 0;
+    el.dataset.rawValue = targetValue;
+    if (startRaw === targetValue) { el.textContent = Utils.formatMoney(targetValue); return; }
+    const duration = 500;
+    const startTime = performance.now();
+    function step(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      el.textContent = Utils.formatMoney(Math.round(startRaw + (targetValue - startRaw) * eased));
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function flashRow(row) {
+    row.classList.remove('row-highlight');
+    void row.offsetWidth;
+    row.classList.add('row-highlight');
+  }
+  return { countUp, flashRow };
+})();
+
+/* ================================================================
+   MODULE: Sync Status
+=============================================================== */
+const SyncStatus = (() => {
+  let state = 'synced';
+  let pendingCount = 0;
+
+  function render() {
+    const el = document.getElementById('sync-indicator');
+    if (!el) return;
+    const icons = { synced: '●', pending: '◌', saving: '◎', error: '✕' };
+    const labels = { synced: '已同步', pending: '待儲存', saving: '儲存中', error: '儲存失敗' };
+    el.className = state;
+    el.textContent = `${icons[state] || '●'} ${labels[state] || ''}`;
+  }
+
+  function markPending() {
+    pendingCount++;
+    state = 'pending';
+    render();
+  }
+
+  function markSaving() {
+    state = 'saving';
+    render();
+  }
+
+  function markSynced() {
+    pendingCount = 0;
+    state = 'synced';
+    render();
+  }
+
+  function markError() {
+    state = 'error';
+    render();
+  }
+
+  function isPending() { return state === 'pending'; }
+
+  render();
+  return { markPending, markSaving, markSynced, markError, isPending };
+})();
+
+/* ================================================================
+   MODULE: Loading Overlay
+=============================================================== */
+const Loader = (() => {
+  function hide() {
+    const overlay = document.getElementById('loading-overlay');
+    overlay.classList.add('fade-out');
+    setTimeout(() => { overlay.style.display = 'none'; }, 400);
+  }
+  return { hide };
+})();
+
+/* ================================================================
+   MODULE: UI Rendering
+=============================================================== */
+const UI = (() => {
+  function createRowHTML(type, name, amount) {
+    const safeName = Utils.escapeHTML(name);
+    return `
+      <tr class="data-row row-enter" data-type="${type}">
+        <td>
+          <input type="text" class="edit-name" value="${safeName}" placeholder="請輸入科目名稱"
+                 oninput="Dashboard.updateLive(); SyncStatus.markPending(); queueAutoSave()"
+                 onkeydown="Keyboard.handleName(event, this)">
+          <span class="input-warning-tip">⚠ 名稱重複</span>
+        </td>
+        <td>
+          <input type="text" class="edit-amount amount-input"
+                 value="${Utils.formatMoney(amount)}"
+                 onfocus="this.value = Utils.parseMoney(this.value); this.select();"
+                 onblur="this.value = Utils.formatMoney(this.value); Dashboard.updateLive(); this.classList.remove('input-error'); SyncStatus.markPending(); queueAutoSave()"
+                 oninput="Keyboard.validateAmount(this)"
+                 onkeydown="Keyboard.handleAmount(event, this)">
+        </td>
+        <td style="text-align:center;">
+          <button class="delete-btn" onclick="TableOps.deleteRow(this)" title="刪除此列">✕</button>
+        </td>
+      </tr>`;
+  }
+
+  function renderData(data) {
+    let assetHTML = "";
+    data.assets.forEach(item => { assetHTML += createRowHTML("資產", item.name, item.amount); });
+    document.querySelector("#asset-table tbody").innerHTML = assetHTML;
+
+    let liabilityHTML = "";
+    data.liabilities.forEach(item => { liabilityHTML += createRowHTML("負債", item.name, item.amount); });
+    document.getElementById("liability-body").innerHTML = liabilityHTML;
+
+    let equityHTML = "";
+    data.equity.forEach(item => { equityHTML += createRowHTML("權益", item.name, item.amount); });
+    document.getElementById("equity-body").innerHTML = equityHTML;
+  }
+
+  return { createRowHTML, renderData };
+})();
+
+/* ================================================================
+   MODULE: Renderer (Table / Card switching)
+=============================================================== */
+const Renderer = (() => {
+  function isMobile() { return window.matchMedia('(max-width: 640px)').matches; }
+
+  function getDataFromDOM() {
+    const data = { assets: [], liabilities: [], equity: [] };
+    document.querySelectorAll('.data-row').forEach(row => {
+      const type = row.getAttribute('data-type');
+      const name = row.querySelector('.edit-name').value.trim();
+      const amount = Utils.parseMoney(row.querySelector('.edit-amount').value);
+      data[type === '資產' ? 'assets' : type === '負債' ? 'liabilities' : 'equity'].push({ name, amount, element: row });
+    });
+    return data;
+  }
+
+  function render() {
+    const data = Dashboard.getRawData();
+    if (isMobile()) {
+      renderCards(data);
+    } else {
+      renderTables(data);
+    }
+    Dashboard.updateLive();
+  }
+
+  function renderTables(data) {
+    UI.renderData(data);
+  }
+
+  function renderCards(data) {
+    function cardHTML(type, item) {
+      const safeName = Utils.escapeHTML(item.name || '');
+      const typeClass = type === '資產' ? 'card-assets' : type === '負債' ? 'card-liabilities' : 'card-equity';
+      return `
+        <div class="data-card ${typeClass}" data-type="${type}" data-name="${safeName}" role="button" tabindex="0" aria-label="${type}科目：${safeName}，金額${Utils.formatMoney(item.amount)}">
+          <div class="card-row">
+            <span class="card-type-badge">${type}</span>
+            <span class="card-name">${safeName || '<span style="color:var(--text-secondary)">未命名科目</span>'}</span>
+            <span class="card-amount">${Utils.formatMoney(item.amount)}</span>
+            <span class="card-actions">
+              <button class="delete-btn" onclick="Renderer.deleteCard(this)" title="刪除此列" aria-label="刪除${type} ${safeName}">✕</button>
+            </span>
+          </div>
+        </div>`;
+    }
+
+    let htmlA = '', htmlL = '', htmlE = '';
+    data.assets.forEach(i => { htmlA += cardHTML('資產', i); });
+    data.liabilities.forEach(i => { htmlL += cardHTML('負債', i); });
+    data.equity.forEach(i => { htmlE += cardHTML('權益', i); });
+
+    document.querySelector('#asset-table tbody').innerHTML = '';
+    document.getElementById('liability-body').innerHTML = '';
+    document.getElementById('equity-body').innerHTML = '';
+
+    document.querySelectorAll('.data-card').forEach(el => el.remove());
+
+    const assetCards = document.createElement('div');
+    assetCards.id = 'asset-cards';
+    assetCards.innerHTML = htmlA;
+    document.querySelector('#asset-table').after(assetCards);
+
+    const liabilityCards = document.createElement('div');
+    liabilityCards.id = 'liability-cards';
+    liabilityCards.innerHTML = htmlL;
+    document.getElementById('liability-body').after(liabilityCards);
+
+    const equityCards = document.createElement('div');
+    equityCards.id = 'equity-cards';
+    equityCards.innerHTML = htmlE;
+    document.getElementById('equity-body').after(equityCards);
+
+    document.querySelectorAll('.data-card').forEach(card => {
+      card.addEventListener('click', function(e) {
+        if (e.target.closest('.delete-btn')) return;
+        Renderer.openCardEditor(this);
+      });
+    });
+
+    document.querySelectorAll('.card-actions .delete-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) { e.stopPropagation(); Renderer.deleteCard(this); });
+    });
+  }
+
+  function openCardEditor(cardEl) {
+    const type = cardEl.dataset.type;
+    const name = cardEl.dataset.name;
+    document.querySelectorAll('.data-card.editing').forEach(c => c.classList.remove('editing'));
+    cardEl.classList.add('editing');
+
+    const nameSpan = cardEl.querySelector('.card-name');
+    const amtSpan = cardEl.querySelector('.card-amount');
+    const currentName = nameSpan.textContent.replace('未命名科目', '').trim();
+    const currentAmt = Utils.parseMoney(amtSpan.textContent);
+
+    nameSpan.innerHTML = `<input type="text" class="edit-name" value="${Utils.escapeHTML(currentName || name || '')}" placeholder="請輸入科目名稱"
+      oninput="Renderer.onCardEditInput()"
+      onkeydown="Renderer.onCardKeydown(event, this)">`;
+    amtSpan.innerHTML = `<input type="text" class="edit-amount amount-input" value="${currentAmt}"
+      onfocus="this.value = Utils.parseMoney(this.value); this.select();"
+      onblur="Renderer.onCardBlur(this)"
+      oninput="Keyboard.validateAmount(this)"
+      onkeydown="Renderer.onCardKeydownAmount(event, this)">`;
+
+    cardEl.querySelector('.edit-name')?.focus();
+  }
+
+  function onCardEditInput() { Dashboard.updateLive(); }
+
+  function onCardKeydown(e, input) {
+    if (e.key === 'Enter' || e.key === 'Tab') {
+      e.preventDefault();
+      const amt = input.closest('.data-card').querySelector('.edit-amount');
+      if (amt) { amt.focus(); amt.select(); }
+    }
+  }
+
+  function onCardKeydownAmount(e, input) {
+    if (e.key === 'Enter') { e.preventDefault(); commitCardEdit(input.closest('.data-card')); }
+    if (e.key === 'Escape') { input.value = Utils.formatMoney(Utils.parseMoney(input.value)); input.blur(); }
+  }
+
+  function onCardBlur(input) { commitCardEdit(input.closest('.data-card')); }
+
+  function commitCardEdit(cardEl) {
+    if (!cardEl) return;
+    cardEl.classList.remove('editing');
+    const nameInput = cardEl.querySelector('.edit-name');
+    const amtInput = cardEl.querySelector('.edit-amount');
+    if (!nameInput || !amtInput) return;
+    const name = nameInput.value.trim();
+    const amount = Utils.parseMoney(amtInput.value);
+    cardEl.dataset.name = name;
+
+    const nameSpan = cardEl.querySelector('.card-name');
+    const amtSpan = cardEl.querySelector('.card-amount');
+    nameSpan.innerHTML = Utils.escapeHTML(name || '<span style="color:var(--text-secondary)">未命名科目</span>');
+    amtSpan.textContent = Utils.formatMoney(amount);
+
+    const type = cardEl.getAttribute('data-type');
+    cardEl.setAttribute('aria-label', `${type}科目：${name || '未命名'}，金額${Utils.formatMoney(amount)}`);
+
+    SyncStatus.markPending();
+    Dashboard.updateLive();
+    queueAutoSave();
+  }
+
+  function deleteCard(btn) {
+    if (btn.classList.contains('confirm-delete')) {
+      const card = btn.closest('.data-card');
+      if (card) {
+        card.style.transition = 'all 0.2s';
+        card.style.opacity = '0';
+        card.style.transform = 'translateX(20px)';
+        setTimeout(() => { card.remove(); Dashboard.updateLive(); }, 200);
+      }
+    } else {
+      btn.classList.add('confirm-delete');
+      btn.textContent = '確認?';
+      setTimeout(() => {
+        if (btn.isConnected) { btn.classList.remove('confirm-delete'); btn.textContent = '✕'; }
+      }, 2500);
+    }
+  }
+
+  function addNewCard(type, containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const typeClass = type === '資產' ? 'card-assets' : type === '負債' ? 'card-liabilities' : 'card-equity';
+    const card = document.createElement('div');
+    card.className = `data-card ${typeClass}`;
+    card.setAttribute('data-type', type);
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.innerHTML = `
+      <div class="card-row">
+        <span class="card-type-badge">${type}</span>
+        <span class="card-name" style="color:var(--text-secondary)">未命名科目</span>
+        <span class="card-amount">$ 0</span>
+        <span class="card-actions"><button class="delete-btn" onclick="Renderer.deleteCard(this)" title="刪除此列">✕</button></span>
+      </div>`;
+    container.appendChild(card);
+
+    card.addEventListener('click', function(e) {
+      if (e.target.closest('.delete-btn')) return;
+      Renderer.openCardEditor(this);
+    });
+    card.querySelector('.delete-btn')?.addEventListener('click', function(e) {
+      e.stopPropagation();
+      Renderer.deleteCard(this);
+    });
+
+    SyncStatus.markPending();
+    Dashboard.updateLive();
+    queueAutoSave();
+    Renderer.openCardEditor(card);
+  }
+
+  return { render, renderTables, renderCards, getDataFromDOM, openCardEditor, onCardEditInput, onCardKeydown, onCardKeydownAmount, onCardBlur, commitCardEdit, deleteCard, addNewCard };
+})();
+
+/* Auto-save queue */
+let _autoSaveTimer = null;
+function queueAutoSave() {
+  clearTimeout(_autoSaveTimer);
+  SyncStatus.markPending();
+  _autoSaveTimer = setTimeout(() => {
+    if (SyncStatus.isPending()) API.save();
+  }, 800);
+}
+
+/* ================================================================
+   MODULE: Table Operations
+=============================================================== */
+const TableOps = (() => {
+  const deleteTimers = new WeakMap();
+
+  function addRow(type, tbodyId) {
+    if (window.matchMedia('(max-width: 640px)').matches) {
+      const cardContainerId = tbodyId === 'asset-table' ? 'asset-cards' : tbodyId === 'liability-body' ? 'liability-cards' : 'equity-cards';
+      Renderer.addNewCard(type, cardContainerId);
+      return;
+    }
+    const tbody = document.getElementById(tbodyId) || document.querySelector(`#${tbodyId} tbody`);
+    tbody.insertAdjacentHTML('beforeend', UI.createRowHTML(type, "", 0));
+    Dashboard.updateLive();
+    const inputs = tbody.querySelectorAll('.edit-name');
+    inputs[inputs.length - 1].focus();
+    SyncStatus.markPending();
+    queueAutoSave();
+  }
+
+  function deleteRow(btn) {
+    if (btn.classList.contains('confirm-delete')) {
+      clearTimeout(deleteTimers.get(btn));
+      const row = btn.closest('tr');
+      row.classList.add('row-exit');
+      setTimeout(() => { row.remove(); Dashboard.updateLive(); }, 200);
+    } else {
+      btn.classList.add('confirm-delete');
+      btn.textContent = '確認?';
+      const timer = setTimeout(() => {
+        if (btn.isConnected) {
+          btn.classList.remove('confirm-delete');
+          btn.textContent = '✕';
+        }
+      }, 2500);
+      deleteTimers.set(btn, timer);
+    }
+  }
+
+  return { addRow, deleteRow };
+})();
+
+/* ================================================================
+   MODULE: Keyboard Navigation
+=============================================================== */
+const Keyboard = (() => {
+  function validateAmount(input) {
+    const raw = input.value.replace(/[\$,\s]/g, '');
+    const isValid = raw === '' || raw === '-' || !isNaN(Number(raw));
+    input.classList.toggle('input-error', !isValid);
+
+    const row = input.closest('.data-row');
+    if (row) {
+      const type = row.getAttribute('data-type');
+      const nameInput = row.querySelector('.edit-name');
+      const name = nameInput?.value.trim();
+      const tip = row.querySelector('.input-warning-tip');
+      if (tip) {
+        const dup = Validator.checkDuplicate(type, name, row);
+        tip.classList.toggle('show', dup);
+        nameInput?.classList.toggle('input-warning', dup);
+      }
+    }
+  }
+
+  function handleName(e, input) {
+    if (e.key === 'Enter' || e.key === 'Tab') {
+      e.preventDefault();
+      const amt = input.closest('tr').querySelector('.edit-amount');
+      if (amt) { amt.focus(); amt.select(); }
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      const next = input.closest('tr').nextElementSibling;
+      if (next && next.classList.contains('data-row')) next.querySelector('.edit-name')?.focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      const prev = input.closest('tr').previousElementSibling;
+      if (prev && prev.classList.contains('data-row')) prev.querySelector('.edit-name')?.focus();
+    }
+
+    const row = input.closest('.data-row');
+    if (row) {
+      const type = row.getAttribute('data-type');
+      const name = input.value.trim();
+      const tip = row.querySelector('.input-warning-tip');
+      if (tip) {
+        const dup = Validator.checkDuplicate(type, name, row);
+        tip.classList.toggle('show', dup);
+        input.classList.toggle('input-warning', dup);
+      }
+    }
+  }
+
+  function handleAmount(e, input) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const row = input.closest('tr');
+      const tbody = row.closest('tbody');
+      const nextRow = row.nextElementSibling;
+      SyncStatus.markPending();
+      queueAutoSave();
+      if (nextRow && nextRow.classList.contains('data-row')) {
+        nextRow.querySelector('.edit-name')?.focus();
+      } else if (tbody && tbody.id) {
+        TableOps.addRow(row.getAttribute('data-type'), tbody.id);
+      } else {
+        tbody.insertAdjacentHTML('beforeend', UI.createRowHTML(row.getAttribute('data-type'), "", 0));
+        Dashboard.updateLive();
+        const inputs = tbody.querySelectorAll('.edit-name');
+        inputs[inputs.length - 1].focus();
+      }
+    } else if (e.key === 'Escape') {
+      input.value = Utils.formatMoney(Utils.parseMoney(input.value));
+      input.blur();
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      const next = input.closest('tr').nextElementSibling;
+      if (next && next.classList.contains('data-row')) next.querySelector('.edit-amount')?.focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      const prev = input.closest('tr').previousElementSibling;
+      if (prev && prev.classList.contains('data-row')) prev.querySelector('.edit-amount')?.focus();
+    }
+  }
+
+  return { validateAmount, handleName, handleAmount };
+})();
+
+/* ================================================================
+   MODULE: Validator
+=============================================================== */
+const Validator = (() => {
+  let namesByType = { 資產: new Set(), 負債: new Set(), 權益: new Set() };
+
+  function refresh() {
+    namesByType = { 資產: new Set(), 負債: new Set(), 權益: new Set() };
+    document.querySelectorAll('.data-row[data-type]').forEach(row => {
+      const type = row.getAttribute('data-type');
+      const name = row.querySelector('.edit-name')?.value.trim().toLowerCase();
+      if (name) namesByType[type]?.add(name);
+    });
+  }
+
+  function checkDuplicate(type, name, excludeRow) {
+    if (!name || !type) return false;
+    const normalized = name.trim().toLowerCase();
+    const typeNames = namesByType[type];
+    if (!typeNames) return false;
+    if (!typeNames.has(normalized)) return false;
+    if (excludeRow) {
+      const currentName = excludeRow.querySelector('.edit-name')?.value.trim().toLowerCase();
+      if (currentName === normalized) {
+        const count = [...document.querySelectorAll(`.data-row[data-type="${type}"]`)].filter(
+          r => r.querySelector('.edit-name')?.value.trim().toLowerCase() === normalized
+        ).length;
+        if (count <= 1) return false;
+      }
+    }
+    return true;
+  }
+
+  function validateAmount(val) {
+    const raw = val.toString().replace(/[\$,\s]/g, '');
+    return raw === '' || raw === '-' || !isNaN(Number(raw));
+  }
+
+  function validateAll() {
+    refresh();
+    const errors = [];
+    document.querySelectorAll('.data-row').forEach(row => {
+      const type = row.getAttribute('data-type');
+      const name = row.querySelector('.edit-name')?.value.trim();
+      const amount = row.querySelector('.edit-amount');
+
+      if (checkDuplicate(type, name, row)) {
+        errors.push({ row, field: 'name', message: `「${name}」在${type}中已存在` });
+      }
+
+      if (amount) {
+        const isValid = validateAmount(amount.value);
+        if (!isValid) {
+          errors.push({ row, field: 'amount', message: '金額格式不正確' });
+        }
+      }
+    });
+    return { valid: errors.length === 0, errors };
+  }
+
+  return { refresh, checkDuplicate, validateAmount, validateAll };
+})();
+
+/* ================================================================
+   MODULE: Dashboard (Data Processing + Status Bar)
+=============================================================== */
+const Dashboard = (() => {
+  function getRawData() {
+    const data = { assets: [], liabilities: [], equity: [] };
+    const isMobile = window.matchMedia('(max-width: 640px)').matches;
+    if (isMobile) {
+      document.querySelectorAll('.data-card').forEach(card => {
+        const type = card.getAttribute('data-type');
+        const nameSpan = card.querySelector('.card-name');
+        const amtSpan = card.querySelector('.card-amount');
+        if (!nameSpan || !amtSpan) return;
+        const name = nameSpan.textContent.replace('未命名科目', '').trim();
+        const amount = Utils.parseMoney(amtSpan.textContent);
+        data[type === '資產' ? 'assets' : type === '負債' ? 'liabilities' : 'equity'].push({ name, amount });
+      });
+    } else {
+      document.querySelectorAll('.data-row').forEach(row => {
+        const type = row.getAttribute('data-type');
+        const name = row.querySelector('.edit-name')?.value.trim() || '';
+        const amount = Utils.parseMoney(row.querySelector('.edit-amount')?.value || '0');
+        data[type === '資產' ? 'assets' : type === '負債' ? 'liabilities' : 'equity'].push({ name, amount });
+      });
+    }
+    return data;
+  }
+
+  function calcTotals() {
+    const data = getRawData();
+    let sumA = 0, sumL = 0, sumE = 0;
+    data.assets.forEach(i => sumA += i.amount);
+    data.liabilities.forEach(i => sumL += i.amount);
+    data.equity.forEach(i => sumE += i.amount);
+    return { sumA, sumL, sumE };
+  }
+
+  function updateLive() {
+    const { sumA, sumL, sumE } = calcTotals();
+    const sumLE = sumL + sumE;
+
+    document.getElementById("sumA").textContent = Utils.formatMoney(sumA);
+    document.getElementById("sumLE").textContent = Utils.formatMoney(sumLE);
+    Anim.countUp("card-assets", sumA);
+    Anim.countUp("card-liabilities", sumL);
+    Anim.countUp("card-networth", sumA - sumL);
+
+    _updateStatusBar(sumA, sumLE);
+  }
+
+  function _updateStatusBar(sumA, sumLE) {
+    const statusText = document.getElementById("status-bar-text");
+    const statusFill = document.getElementById("status-bar-fill");
+    const alert = document.getElementById("balance-alert");
+    const diff = sumA - sumLE;
+
+    if (sumA === 0 && sumLE === 0) {
+      statusText.innerHTML = "請輸入科目資料以開始計算";
+      statusText.style.color = "var(--text-secondary)";
+      statusFill.style.width = "0%";
+      statusFill.style.backgroundColor = "var(--status-bar-bg)";
+      alert.style.animation = '';
+    } else if (diff === 0) {
+      statusText.innerHTML = "✅ 目前帳務平衡 (資產 = 負債 + 權益)";
+      statusText.style.color = "var(--asset-color)";
+      statusFill.style.width = "100%";
+      statusFill.style.backgroundColor = "var(--asset-color)";
+      alert.style.animation = 'none';
+      void alert.offsetWidth;
+      alert.style.animation = 'balance-glow 0.8s ease';
+    } else if (diff > 0) {
+      statusText.innerHTML = `⚠️ 恆等式不平衡！右側缺少 ${Utils.formatMoney(diff)}`;
+      statusText.style.color = "var(--liability-color)";
+      statusFill.style.width = Math.min(100, (sumLE / sumA) * 100).toFixed(1) + "%";
+      statusFill.style.backgroundColor = "var(--liability-color)";
+      alert.style.animation = '';
+    } else {
+      statusText.innerHTML = `⚠️ 恆等式不平衡！右側多出 ${Utils.formatMoney(Math.abs(diff))}`;
+      statusText.style.color = "#f97316";
+      statusFill.style.width = "100%";
+      statusFill.style.backgroundColor = "#f97316";
+      alert.style.animation = '';
+    }
+  }
+
+  function autoCalculateNetWorth() {
+    const data = getRawData();
+    let sumA = 0, sumL = 0, sumOtherE = 0;
+    let hasNetWorth = false;
+    let netWorthEl = null;
+
+    data.assets.forEach(i => sumA += i.amount);
+    data.liabilities.forEach(i => sumL += i.amount);
+
+    document.querySelectorAll('.data-row[data-type="權益"], .data-card[data-type="權益"]').forEach(el => {
+      let name, amount;
+      if (el.classList.contains('data-row')) {
+        name = el.querySelector('.edit-name')?.value.trim() || '';
+        amount = Utils.parseMoney(el.querySelector('.edit-amount')?.value || '0');
+      } else {
+        name = el.querySelector('.card-name')?.textContent.replace('未命名科目', '').trim() || '';
+        amount = Utils.parseMoney(el.querySelector('.card-amount')?.textContent || '0');
+      }
+      if (name === '淨值' || name === '本期損益') {
+        hasNetWorth = true;
+        netWorthEl = el;
+      } else {
+        sumOtherE += amount;
+      }
+    });
+
+    const target = sumA - sumL - sumOtherE;
+    const isMobile = window.matchMedia('(max-width: 640px)').matches;
+
+    if (hasNetWorth && netWorthEl) {
+      if (netWorthEl.classList.contains('data-row')) {
+        const input = netWorthEl.querySelector('.edit-amount');
+        input.value = Utils.formatMoney(target);
+        Anim.flashRow(netWorthEl);
+      } else {
+        const amtSpan = netWorthEl.querySelector('.card-amount');
+        amtSpan.textContent = Utils.formatMoney(target);
+        netWorthEl.dataset.name = '淨值';
+      }
+      Toast.show(`已自動補平淨值：${Utils.formatMoney(target)}`, 'success');
+    } else {
+      if (isMobile) {
+        const container = document.getElementById('equity-cards');
+        if (container) {
+          Renderer.addNewCard('權益', 'equity-cards');
+          setTimeout(() => {
+            const card = container.querySelector('.data-card:last-child');
+            if (card) {
+              card.dataset.name = '淨值';
+              card.querySelector('.card-name').textContent = '淨值';
+              card.querySelector('.card-amount').textContent = Utils.formatMoney(target);
+              Dashboard.updateLive();
+            }
+          }, 100);
+        }
+      } else {
+        const tbody = document.getElementById("equity-body");
+        tbody.insertAdjacentHTML('beforeend', UI.createRowHTML("權益", "淨值", target));
+        Anim.flashRow(tbody.querySelector('tr:last-child'));
+      }
+      Toast.show(`已新增「淨值」科目：${Utils.formatMoney(target)}`, 'success');
+    }
+
+    updateLive();
+    SyncStatus.markPending();
+    queueAutoSave();
+  }
+
+  return { getRawData, calcTotals, updateLive, autoCalculateNetWorth };
+})();
+
+/* ================================================================
+   MODULE: API Communication
+=============================================================== */
+const API = (() => {
+  let saveCounter = 0;
+
+  function load() {
+    document.getElementById("status-bar-text").textContent = "讀取資料中...";
+    document.getElementById("status-bar-fill").style.width = "0%";
+    google.script.run
+      .withSuccessHandler(_onLoaded)
+      .withFailureHandler(err => {
+        Loader.hide();
+        Toast.show("讀取失敗：" + err.message, 'error', 5000);
+      })
+      .getFinancialData();
+  }
+
+  function _onLoaded(data) {
+    Loader.hide();
+    if (data.error) {
+      Toast.show("讀取資料發生錯誤：" + data.error, 'error', 5000);
+      return;
+    }
+    UI.renderData(data);
+    Dashboard.updateLive();
+    SyncStatus.markSynced();
+  }
+
+  function collectData() {
+    const updatedData = [];
+    const isMobile = window.matchMedia('(max-width: 640px)').matches;
+    if (isMobile) {
+      document.querySelectorAll('.data-card').forEach(card => {
+        const type = card.getAttribute('data-type');
+        const name = card.dataset.name || card.querySelector('.card-name')?.textContent.replace('未命名科目', '').trim() || '';
+        const amountText = card.querySelector('.card-amount')?.textContent || '$ 0';
+        const amount = Utils.parseMoney(amountText);
+        if (name !== '' || amount !== 0) updatedData.push([type, name || '未命名科目', amount]);
+      });
+    } else {
+      document.querySelectorAll('.data-row').forEach(row => {
+        const type = row.getAttribute('data-type');
+        const name = row.querySelector('.edit-name').value.trim();
+        const amount = Utils.parseMoney(row.querySelector('.edit-amount').value);
+        if (name !== '' || amount !== 0) updatedData.push([type, name || '未命名科目', amount]);
+      });
+    }
+    return updatedData;
+  }
+
+  function save(skipValidation) {
+    if (!skipValidation) {
+      const v = Validator.validateAll();
+      if (!v.valid) {
+        v.errors.forEach(err => Toast.show(err.message, 'error', 4000));
+        SyncStatus.markError();
+        return;
+      }
+    }
+
+    const updatedData = collectData();
+    const counter = ++saveCounter;
+
+    SyncStatus.markSaving();
+
+    const btn = document.getElementById('saveBtn');
+    if (btn) { btn.textContent = '⏳ 儲存中...'; btn.disabled = true; }
+
+    google.script.run
+      .withSuccessHandler(res => {
+        if (counter !== saveCounter) return;
+        if (res.success) {
+          SyncStatus.markSynced();
+          Toast.show('資料已成功同步至試算表！', 'success');
+        } else {
+          SyncStatus.markError();
+          Toast.show('儲存失敗：' + res.message, 'error', 5000);
+        }
+        if (btn) { btn.disabled = false; btn.textContent = '💾 儲存至試算表'; }
+      })
+      .withFailureHandler(err => {
+        if (counter !== saveCounter) return;
+        SyncStatus.markError();
+        Toast.show('連線失敗：' + err.message, 'error', 5000);
+        if (btn) { btn.disabled = false; btn.textContent = '💾 儲存至試算表'; }
+      })
+      .updateSheetData(updatedData);
+  }
+
+  return { load, save };
+})();
+
+/* ================================================================
+   beforeunload: warn if pending sync
+=============================================================== */
+window.addEventListener('beforeunload', e => {
+  if (SyncStatus.isPending()) {
+    e.preventDefault();
+    e.returnValue = '有尚未儲存的變更，確定要離開嗎？';
+  }
+});
+
+/* ================================================================
+   Global Wiring
+=============================================================== */
+function toggleDarkMode()        { Theme.toggle(); }
+function loadData()              { API.load(); }
+function collectAndSave()        { API.save(); }
+function addNewRow(type, id)     { TableOps.addRow(type, id); }
+function autoCalculateNetWorth() { Dashboard.autoCalculateNetWorth(); }
+
+window.onload = function() {
+  Theme.apply();
+  API.load();
+  window.matchMedia('(max-width: 640px)').addEventListener('change', () => {
+    if (document.querySelectorAll('.data-row').length > 0 || document.querySelectorAll('.data-card').length > 0) {
+      const data = Dashboard.getRawData();
+      const isMobile = window.matchMedia('(max-width: 640px)').matches;
+      if (isMobile) {
+        Renderer.renderCards(data);
+      } else {
+        Renderer.renderTables(data);
+      }
+    }
+  });
+  Validator.refresh();
+};
+</script>
+</body>
+</html>
